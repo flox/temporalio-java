@@ -1,0 +1,10 @@
+# Flox runtime artifacts
+.flox/cache/
+.flox/log/
+.flox/run/
+
+# Claude Code settings
+.claude/
+
+# macOS
+.DS_Store

@@ -1,0 +1,57 @@
+schema-version = "1.10.0"
+
+# ─── Core Toolchain ────────────────────────────────────────────────
+[install]
+jdk.pkg-path = "jdk21"
+jdk.pkg-group = "toolchain"
+jdk.outputs = "all"
+
+gradle.pkg-path = "gradle"
+gradle.pkg-group = "build"
+gradle.outputs = "all"
+
+maven.pkg-path = "maven"
+maven.pkg-group = "build"
+maven.outputs = "all"
+
+# Temporal CLI — includes embedded dev server + Web UI
+temporal-cli.pkg-path = "temporal-cli"
+temporal-cli.pkg-group = "temporal"
+temporal-cli.outputs = "all"
+
+# ─── Dev Utilities ─────────────────────────────────────────────────
+git.pkg-path = "git"
+git.outputs = "all"
+jq.pkg-path = "jq"
+jq.outputs = "all"
+curl.pkg-path = "curl"
+curl.outputs = "all"
+grpcurl.pkg-path = "grpcurl"
+grpcurl.outputs = "all"
+sqlite.pkg-path = "sqlite"
+sqlite.outputs = "all"
+openssl.pkg-path = "openssl"
+openssl.outputs = "all"
+
+# ─── Environment Variables ─────────────────────────────────────────
+[vars]
+TEMPORAL_ADDRESS = "localhost:7233"
+TEMPORAL_UI_PORT = "8233"
+GRADLE_USER_HOME = "$FLOX_ENV_CACHE/gradle"
+MAVEN_OPTS = "-Dmaven.repo.local=$FLOX_ENV_CACHE/m2/repository"
+
+# ─── Hook ──────────────────────────────────────────────────────────
+[hook]
+on-activate = """
+  if [ -f "$FLOX_ENV_PROJECT/build.gradle" ] || [ -f "$FLOX_ENV_PROJECT/build.gradle.kts" ]; then
+    export JAVA_HOME="$FLOX_ENV/lib/openjdk"
+  fi
+"""
+
+# ─── Services ──────────────────────────────────────────────────────
+[services.temporal-dev]
+command = "temporal server start-dev --port 7233 --ui-port 8233 --db-filename $FLOX_ENV_CACHE/temporal-dev.db"
+
+# ─── Options ───────────────────────────────────────────────────────
+[options]
+systems = ["aarch64-darwin", "x86_64-darwin", "x86_64-linux", "aarch64-linux"]
