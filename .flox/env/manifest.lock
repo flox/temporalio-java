@@ -43,8 +43,11 @@
         "outputs": "all"
       },
       "temporal-cli": {
-        "pkg-path": "temporal-cli",
+        "pkg-path": "flox/temporal-cli",
         "pkg-group": "temporal",
+        "systems": [
+          "aarch64-darwin"
+        ],
         "outputs": "all"
       }
     },
@@ -310,126 +313,6 @@
       },
       "system": "x86_64-linux",
       "group": "build",
-      "priority": 5
-    },
-    {
-      "attr_path": "temporal-cli",
-      "broken": false,
-      "derivation": "/nix/store/mn892gk3hfillvzpv8d2bxfnmlwlxz0z-temporal-cli-1.5.1.drv",
-      "description": "Command-line interface for running Temporal Server and interacting with Workflows, Activities, Namespaces, and other parts of Temporal",
-      "install_id": "temporal-cli",
-      "license": "MIT",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=b40629efe5d6ec48dd1efba650c797ddbd39ace0",
-      "name": "temporal-cli-1.5.1",
-      "pname": "temporal-cli",
-      "rev": "b40629efe5d6ec48dd1efba650c797ddbd39ace0",
-      "rev_count": 964859,
-      "rev_date": "2026-03-18T08:17:15Z",
-      "scrape_date": "2026-03-20T00:42:02.748104Z",
-      "stabilities": [
-        "unstable",
-        "staging"
-      ],
-      "unfree": false,
-      "version": "1.5.1",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/5wlf53sl8x3h6nyw0jhz43n8l4f60qsj-temporal-cli-1.5.1"
-      },
-      "system": "aarch64-darwin",
-      "group": "temporal",
-      "priority": 5
-    },
-    {
-      "attr_path": "temporal-cli",
-      "broken": false,
-      "derivation": "/nix/store/715aq1bz4f5jmscc5qpcv23nh6q4hpiv-temporal-cli-1.5.1.drv",
-      "description": "Command-line interface for running Temporal Server and interacting with Workflows, Activities, Namespaces, and other parts of Temporal",
-      "install_id": "temporal-cli",
-      "license": "MIT",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=b40629efe5d6ec48dd1efba650c797ddbd39ace0",
-      "name": "temporal-cli-1.5.1",
-      "pname": "temporal-cli",
-      "rev": "b40629efe5d6ec48dd1efba650c797ddbd39ace0",
-      "rev_count": 964859,
-      "rev_date": "2026-03-18T08:17:15Z",
-      "scrape_date": "2026-03-20T01:14:11.430064Z",
-      "stabilities": [
-        "unstable",
-        "staging"
-      ],
-      "unfree": false,
-      "version": "1.5.1",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/981scjzg9r487qjmy52n16b60q36yf6m-temporal-cli-1.5.1"
-      },
-      "system": "aarch64-linux",
-      "group": "temporal",
-      "priority": 5
-    },
-    {
-      "attr_path": "temporal-cli",
-      "broken": false,
-      "derivation": "/nix/store/vswbx0dz603g31cs9254g55mz0gl2nrs-temporal-cli-1.5.1.drv",
-      "description": "Command-line interface for running Temporal Server and interacting with Workflows, Activities, Namespaces, and other parts of Temporal",
-      "install_id": "temporal-cli",
-      "license": "MIT",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=b40629efe5d6ec48dd1efba650c797ddbd39ace0",
-      "name": "temporal-cli-1.5.1",
-      "pname": "temporal-cli",
-      "rev": "b40629efe5d6ec48dd1efba650c797ddbd39ace0",
-      "rev_count": 964859,
-      "rev_date": "2026-03-18T08:17:15Z",
-      "scrape_date": "2026-03-20T01:43:23.689097Z",
-      "stabilities": [
-        "unstable",
-        "staging"
-      ],
-      "unfree": false,
-      "version": "1.5.1",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/v81arf04z0daajyjndvgix07q2w2278v-temporal-cli-1.5.1"
-      },
-      "system": "x86_64-darwin",
-      "group": "temporal",
-      "priority": 5
-    },
-    {
-      "attr_path": "temporal-cli",
-      "broken": false,
-      "derivation": "/nix/store/63n2ds55ahi52aip0j8pdisxrabf47xx-temporal-cli-1.5.1.drv",
-      "description": "Command-line interface for running Temporal Server and interacting with Workflows, Activities, Namespaces, and other parts of Temporal",
-      "install_id": "temporal-cli",
-      "license": "MIT",
-      "locked_url": "https://github.com/flox/nixpkgs?rev=b40629efe5d6ec48dd1efba650c797ddbd39ace0",
-      "name": "temporal-cli-1.5.1",
-      "pname": "temporal-cli",
-      "rev": "b40629efe5d6ec48dd1efba650c797ddbd39ace0",
-      "rev_count": 964859,
-      "rev_date": "2026-03-18T08:17:15Z",
-      "scrape_date": "2026-03-20T02:19:07.317208Z",
-      "stabilities": [
-        "unstable",
-        "staging"
-      ],
-      "unfree": false,
-      "version": "1.5.1",
-      "outputs_to_install": [
-        "out"
-      ],
-      "outputs": {
-        "out": "/nix/store/cbh2rg6v7fr14yr4f3dz8mm4qag1wlww-temporal-cli-1.5.1"
-      },
-      "system": "x86_64-linux",
-      "group": "temporal",
       "priority": 5
     },
     {
@@ -1395,6 +1278,32 @@
       },
       "system": "x86_64-linux",
       "group": "toplevel",
+      "priority": 5
+    },
+    {
+      "attr_path": "temporal-cli",
+      "derivation": "/nix/store/b11ca9wn5zimgsnxxq226si30510p0q6-temporal-cli-1.6.2.drv",
+      "description": "Temporal CLI — server, workflow management, embedded dev server + Web UI",
+      "install_id": "temporal-cli",
+      "locked_url": "https://github.com/flox/temporalio-temporal-cli.git?rev=bc21ff0405d5f82906c888a04422409f43c90ccf",
+      "name": "temporal-cli-1.6.2",
+      "pname": "temporal-cli",
+      "rev": "bc21ff0405d5f82906c888a04422409f43c90ccf",
+      "rev_count": 1,
+      "rev_date": "2026-03-26T01:06:43Z",
+      "scrape_date": "2026-03-26T01:43:56.538946Z",
+      "stabilities": [
+        "unstable"
+      ],
+      "version": "1.6.2",
+      "outputs_to_install": [
+        "out"
+      ],
+      "outputs": {
+        "out": "/nix/store/lnid5kx2jfighh23zs212c3lfbb4c2sn-temporal-cli-1.6.2"
+      },
+      "system": "aarch64-darwin",
+      "group": "temporal",
       "priority": 5
     }
   ]

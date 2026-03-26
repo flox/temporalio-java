@@ -15,9 +15,10 @@ maven.pkg-group = "build"
 maven.outputs = "all"
 
 # Temporal CLI — includes embedded dev server + Web UI
-temporal-cli.pkg-path = "temporal-cli"
+temporal-cli.pkg-path = "flox/temporal-cli"
 temporal-cli.pkg-group = "temporal"
 temporal-cli.outputs = "all"
+temporal-cli.systems = ["aarch64-darwin"]
 
 # ─── Dev Utilities ─────────────────────────────────────────────────
 git.pkg-path = "git"
