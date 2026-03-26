@@ -5,16 +5,16 @@ Flox development environment for the [Temporal Java SDK](https://github.com/temp
 ## Quick start
 
 ```bash
-# Clone the SDK and activate the environment
-git clone https://github.com/temporalio/sdk-java.git
-cd sdk-java
-flox activate -r flox/temporalio-java
+# Clone and activate locally
+git clone https://github.com/flox/temporalio-java.git
+cd temporalio-java
+flox activate
 
 # Start the Temporal dev server (gRPC :7233, Web UI :8233)
 flox services start
 
-# Build the SDK
-./gradlew build -x test
+# Or use remotely without cloning (e.g., inside an existing project)
+# flox activate -r flox/temporalio-java
 ```
 
 ## Run a sample workflow
