@@ -1,45 +1,71 @@
-# Temporal Java SDK — Flox Environment
+# temporalio-java
 
-A ready-to-use development environment for the [Temporal Java SDK](https://github.com/temporalio/sdk-java).
-One command replaces 6+ manual setup steps.
+Flox development environment for the [Temporal Java SDK](https://github.com/temporalio/sdk-java).
 
-## Quick Start
+## Quick start
 
 ```bash
+# Clone the SDK and activate the environment
+git clone https://github.com/temporalio/sdk-java.git
+cd sdk-java
 flox activate -r flox/temporalio-java
+
+# Start the Temporal dev server (gRPC :7233, Web UI :8233)
 flox services start
-# Dev server running at localhost:7233 | Web UI at localhost:8233
+
+# Build the SDK
+./gradlew build -x test
 ```
 
-## What's Included
+## Run a sample workflow
+
+```bash
+# In a new terminal inside the activated environment
+git clone https://github.com/temporalio/samples-java.git
+cd samples-java
+
+# Build
+./gradlew build -x test
+
+# Start the worker
+./gradlew -q execute -PmainClass=io.temporal.samples.hello.HelloActivity &
+
+# Execute the workflow
+temporal workflow execute \
+  --task-queue HelloActivityTaskQueue \
+  --type GreetingWorkflow \
+  --input '"World"'
+
+# Open http://localhost:8233 to see the workflow in the Web UI
+```
+
+## What's included
 
 | Category | Packages |
 |----------|----------|
 | **Language** | JDK 21 (LTS) |
-| **Build Tools** | Gradle, Maven |
-| **Temporal** | temporal-cli (CLI + embedded dev server + Web UI) |
+| **Build tools** | Gradle, Maven |
+| **Temporal** | temporal-cli 1.6.2 (CLI + embedded dev server + Web UI) |
 | **Utilities** | git, jq, curl, grpcurl, sqlite, openssl |
 
 ## Services
 
-| Service | Description | Ports |
-|---------|-------------|-------|
-| `temporal-dev` | Temporal dev server with SQLite persistence | gRPC: 7233, UI: 8233 |
-
 ```bash
-flox services start          # Start dev server
-flox services status         # Check status
-flox services stop           # Stop dev server
+flox services start     # Start Temporal dev server
+flox services status    # Check status
+flox services stop      # Stop dev server
 ```
 
-## Environment Variables
+The `temporal-dev` service runs `temporal server start-dev` with SQLite persistence at `$FLOX_ENV_CACHE/temporal-dev.db`. Data survives restarts.
 
-| Variable | Value |
-|----------|-------|
-| `TEMPORAL_ADDRESS` | `localhost:7233` |
-| `TEMPORAL_UI_PORT` | `8233` |
-| `GRADLE_USER_HOME` | `$FLOX_ENV_CACHE/gradle` |
-| `MAVEN_OPTS` | `-Dmaven.repo.local=$FLOX_ENV_CACHE/m2/repository` |
+## Environment variables
+
+| Variable | Value | Purpose |
+|----------|-------|---------|
+| `TEMPORAL_ADDRESS` | `localhost:7233` | Default server address for CLI and SDK |
+| `TEMPORAL_UI_PORT` | `8233` | Web UI port |
+| `GRADLE_USER_HOME` | `$FLOX_ENV_CACHE/gradle` | Gradle cache inside Flox cache |
+| `MAVEN_OPTS` | `-Dmaven.repo.local=...` | Maven local repo inside Flox cache |
 
 ## Platforms
 
